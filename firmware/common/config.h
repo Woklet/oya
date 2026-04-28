@@ -11,7 +11,7 @@
 #define PIN_I2C_SDA         GPIO_NUM_15
 #define PIN_I2C_SCL         GPIO_NUM_16
 #define I2C_BUS_PORT        I2C_NUM_0
-#define I2C_SPEED_HZ        400000
+#define I2C_SPEED_HZ        100000
 
 // ---- Battery / solar ADC (voltage divider) ---------------------------
 #define PIN_BATT_ADC        GPIO_NUM_1

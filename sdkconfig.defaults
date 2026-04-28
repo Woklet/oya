@@ -1,3 +1,18 @@
-# Route ESP-IDF console (ESP_LOGI etc.) through the native USB Serial/JTAG interface
-# so that logs appear when monitoring via the usbmodem port.
-CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Use default UART0 for console output (hardware serial port)
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+# N16R8 has 16MB flash — must match partitions.csv (extends to 0xFFFFFF)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+
+# N16R8 has 8MB OPI (octal) PSRAM at 3.3V — enable so the bootloader
+# initializes the OPI peripheral correctly. Heap allocation still works
+# without enabling SPIRAM, but the chip won't boot reliably otherwise.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_TYPE_AUTO=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# N16 flash is QSPI-capable; board default is QIO at 80MHz
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
