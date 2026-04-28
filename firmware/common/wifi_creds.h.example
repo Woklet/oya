@@ -1,0 +1,7 @@
+#pragma once
+
+// Copy this file to wifi_creds.h and fill in your network details.
+// wifi_creds.h is gitignored so credentials don't end up in version control.
+
+#define WIFI_SSID  "your-network-ssid"
+#define WIFI_PASS  "your-network-password"
